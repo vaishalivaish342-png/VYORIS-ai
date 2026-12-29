@@ -1,0 +1,23 @@
+timestamp,level,service,message,trace_id,error_code
+2026-12-28T09:50:00Z,INFO,api-gateway,Health check passed for upstream checkout-api,tr-1001,200
+2026-12-28T09:51:00Z,INFO,checkout-api,Order checkout request processed normally,tr-1002,200
+2026-12-28T09:52:00Z,INFO,payment-service,Payment authorization succeeded,tr-1003,200
+2026-12-28T09:55:10Z,WARN,postgres-primary,Active connection count reached 85% of max_connections,tr-1004,DB_WARN_85
+2026-12-28T09:56:00Z,WARN,checkout-api,Slow SQL query detected on orders table (1420ms),tr-1005,SLOW_QUERY
+2026-12-28T09:57:05Z,ERROR,checkout-api,Connection pool timeout waiting for postgres-primary connection user=ops.test@example.com password=demo_secret_value,tr-1006,DB_POOL_TIMEOUT
+2026-12-28T09:57:18Z,ERROR,checkout-api,Database connection refused by postgres-primary: too many connections,tr-1007,DB_TOO_MANY_CONN
+2026-12-28T09:57:32Z,CRITICAL,checkout-api,Deadlock detected during order write transaction; request aborted,tr-1008,DB_DEADLOCK
+2026-12-28T09:57:45Z,ERROR,checkout-api,SQL query timeout after 5000ms on table order_items,tr-1009,DB_TIMEOUT
+2026-12-28T09:58:01Z,ERROR,checkout-api,Connection pool exhausted; retrying upstream database request,tr-1010,DB_POOL_EXHAUSTED
+2026-12-28T09:58:15Z,ERROR,checkout-api,Upstream database timeout calling postgres-primary,tr-1011,DB_TIMEOUT
+2026-12-28T09:58:30Z,ERROR,payment-service,Timeout waiting for checkout-api order confirmation after 3000ms,tr-1012,HTTP_504
+2026-12-28T09:58:42Z,ERROR,payment-service,HTTP 503 returned from checkout-api during charge commit,tr-1013,HTTP_503
+2026-12-28T09:58:55Z,ERROR,payment-service,Failed to finalize payment due to downstream checkout-api latency,tr-1014,UPSTREAM_LATENCY
+2026-12-28T09:59:10Z,ERROR,payment-service,Circuit breaker half-open for checkout-api after repeated timeouts,tr-1015,CB_OPEN
+2026-12-28T09:59:25Z,ERROR,payment-service,Retry budget exhausted contacting checkout-api for user=billing@example.com,tr-1016,RETRY_EXHAUSTED
+2026-12-28T09:59:40Z,ERROR,api-gateway,502 Bad Gateway forwarding POST /api/v1/checkout to checkout-api,tr-1017,HTTP_502
+2026-12-28T10:00:05Z,CRITICAL,postgres-primary,Connection slot limit reached (200/200 active sessions),tr-1018,DB_MAX_CONN
+2026-12-28T10:00:22Z,ERROR,postgres-primary,Replication lag exceeded 45 seconds under lock contention,tr-1019,DB_REPL_LAG
+2026-12-28T10:01:00Z,WARN,checkout-api,Request queue depth growing; memory heap utilization at 82%,tr-1020,HEAP_WARN
+2026-12-28T10:01:30Z,ERROR,checkout-api,Out of memory pressure triggered excessive GC pause (1850ms),tr-1021,GC_OVERHEAD
+2026-12-28T10:02:00Z,INFO,web-frontend,User retry traffic spike observed on checkout page,tr-1022,TRAFFIC_INFO

@@ -1,0 +1,10 @@
+source_service,target_service,relationship_type,confidence
+web-frontend,api-gateway,calls,1.0
+mobile-app,api-gateway,calls,1.0
+api-gateway,checkout-api,routes_to,1.0
+api-gateway,payment-service,routes_to,0.95
+payment-service,checkout-api,depends_on,0.95
+checkout-api,postgres-primary,depends_on,1.0
+checkout-api,inventory-cache,reads_from,0.9
+payment-service,postgres-primary,depends_on,0.85
+order-analytics,postgres-primary,reads_from,0.8

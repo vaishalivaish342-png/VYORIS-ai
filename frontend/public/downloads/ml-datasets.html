@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EvidenceGraph AI — ML Training Datasets</title>
+    <style>
+      body {
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f5f4fb;
+        color: #141736;
+        margin: 0;
+        padding: 32px 16px;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #eae6f6;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 4px 16px rgba(90, 56, 230, 0.06);
+      }
+      h1 { margin: 0 0 6px; font-size: 22px; }
+      .sub { margin: 0 0 24px; font-size: 13px; color: #7d82a1; }
+      .card {
+        border: 1px solid #eae6f6;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fbfaff;
+      }
+      .card h3 { margin: 0 0 4px; font-size: 14px; color: #141736; }
+      .meta { margin: 0; font-size: 12px; color: #5a6084; }
+      code {
+        background: #efecfb;
+        color: #492ac4;
+        padding: 1px 5px;
+        border-radius: 5px;
+        font-size: 11px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 9px;
+        background: #6d4aff;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn:hover { background: #5a38e6; }
+      .back {
+        display: inline-block;
+        margin-top: 12px;
+        font-size: 12px;
+        color: #5a38e6;
+        text-decoration: none;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>EvidenceGraph AI — Sample ML Training Datasets</h1>
+      <p class="sub">
+        Standalone CSV fixtures for manual upload in <strong>ML Training Center</strong>. None are pre-loaded into the database.
+      </p>
+
+      <div class="card">
+        <div>
+          <h3>1. Isolation Forest — Anomaly Detection (150 rows)</h3>
+          <p class="meta">Features: <code>metric_latency_ms</code>, <code>cpu_pct</code>, <code>memory_pct</code>, <code>error_rate_pct</code> · Optional ground truth: <code>is_anomaly</code></p>
+        </div>
+        <a class="btn" href="/downloads/ml_01_isolation_forest_telemetry.csv" download>Download CSV</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>2. Random Forest Classifier — Incident Classification (160 rows)</h3>
+          <p class="meta">Target: <code>incident_category</code> · Features: <code>latency_ms</code>, <code>cpu_pct</code>, <code>memory_pct</code>, <code>error_rate_pct</code>, <code>db_connections</code>, <code>queue_depth</code></p>
+        </div>
+        <a class="btn" href="/downloads/ml_02_random_forest_classifier_incidents.csv" download>Download CSV</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>3. TF-IDF + Logistic Regression — Log Text Classification (160 rows)</h3>
+          <p class="meta">Text column: <code>log_message</code> · Target: <code>incident_category</code></p>
+        </div>
+        <a class="btn" href="/downloads/ml_03_tfidf_logreg_logs.csv" download>Download CSV</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>4. Random Forest Regressor — Risk Score Prediction (150 rows)</h3>
+          <p class="meta">Numeric target: <code>risk_score</code> · Features: <code>latency_ms</code>, <code>cpu_pct</code>, <code>memory_pct</code>, <code>error_rate_pct</code>, <code>affected_dependency_count</code></p>
+        </div>
+        <a class="btn" href="/downloads/ml_04_random_forest_regressor_risk.csv" download>Download CSV</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>5. All-in-One Combined Dataset (120 rows)</h3>
+          <p class="meta">Works with all 4 models in a single upload (<code>incident_category</code>, <code>risk_score</code>, <code>log_message</code> + 6 numeric features).</p>
+        </div>
+        <a class="btn" href="/downloads/06_ml_training_dataset.csv" download>Download CSV</a>
+      </div>
+
+      <a class="back" href="/ml-training">← Back to ML Training Center</a>
+    </div>
+  </body>
+</html>

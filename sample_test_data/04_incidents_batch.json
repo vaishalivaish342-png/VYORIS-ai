@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Checkout API latency spike and database connection pool exhaustion",
+    "description": "Elevated HTTP 502/503/504 responses and p99 latency spikes exceeding 4000ms on checkout-api coinciding with postgres-primary reaching 200/200 active connection slots and deadlock warnings.",
+    "severity": "critical",
+    "classification": "connectivity_or_database",
+    "affected_services": ["checkout-api", "postgres-primary", "payment-service"],
+    "timestamp": "2026-12-28T09:57:05Z"
+  },
+  {
+    "title": "Inventory cache memory utilization warning",
+    "description": "Minor eviction increase observed on inventory-cache during peak checkout retries without service downtime.",
+    "severity": "medium",
+    "classification": "resource_exhaustion_memory",
+    "affected_services": ["inventory-cache"],
+    "timestamp": "2026-12-28T10:01:00Z"
+  }
+]
