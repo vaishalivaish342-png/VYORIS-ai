@@ -1,0 +1,53 @@
+# Render Blueprint for VYORIS (PostgreSQL + FastAPI Backend + React/Vite Static Frontend)
+# Deploy via: Render Dashboard -> New -> Blueprint -> Select vaishalivaish342-png/VYORIS-ai
+
+databases:
+  - name: vyoris-db
+    plan: free
+    databaseName: vyoris
+    user: vyoris_user
+
+services:
+  # 1. FastAPI Backend Web Service
+  - type: web
+    name: vyoris-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      - key: EXECUTION_ALLOWED
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vyoris-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      # After deploy, update CORS_ORIGINS to your exact frontend URL (e.g. https://vyoris-web.onrender.com)
+      - key: CORS_ORIGINS
+        value: https://vyoris-web.onrender.com
+
+  # 2. React + Vite Static Frontend
+  - type: web
+    name: vyoris-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      # After deploy, update VITE_API_BASE_URL if Render assigns a different backend URL suffix
+      - key: VITE_API_BASE_URL
+        value: https://vyoris-api.onrender.com/api/v1
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -55,6 +55,17 @@ class Settings(BaseSettings):
     # Strict read-only safety invariant — NEVER allowed to become True
     execution_allowed: bool = False
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: object) -> object:
+        if isinstance(value, str):
+            url = value.strip()
+            if url.startswith("postgres://"):
+                return "postgresql+psycopg2://" + url[len("postgres://"):]
+            if url.startswith("postgresql://"):
+                return "postgresql+psycopg2://" + url[len("postgresql://"):]
+        return value
+
     @field_validator("execution_allowed", mode="before")
     @classmethod
     def enforce_read_only(cls, _value: object) -> bool:
